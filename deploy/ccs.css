@@ -1,0 +1,222 @@
+
+
+/* Farbpalette */
+:root {
+    --primary: #6c63ff;
+    --primary-hover: #554be8;
+    --background: #f4f3ff;
+    --text: #292747;
+    --border: #e4e2f3;
+    --white: #ffffff;
+    --success: #16a34a;
+}
+
+/* Grundeinstellungen */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+}
+
+/* Hauptbereich */
+.col-9 {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* Weiße To-do-Karte */
+.p-3.bg-white.rounded.shadow-sm {
+    padding: 32px;
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(55, 45, 120, 0.10);
+}
+
+/* Überschriften */
+h1,
+h2 {
+    color: var(--text);
+}
+
+h1 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 28px;
+    line-height: 1.4;
+}
+
+h2 {
+    margin-top: 32px;
+    font-size: 22px;
+}
+
+/* Aufgaben-Eingabefeld */
+#taskInput,
+#newCategory {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background-color: #fcfbff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#taskInput {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#taskInput:focus,
+#newCategory:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.15);
+}
+
+#taskInput::placeholder,
+#newCategory::placeholder {
+    color: #8b89a5;
+}
+
+/* Buttons */
+#addButton,
+#btnCreateCategory {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--primary);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+#addButton:hover,
+#btnCreateCategory:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+#addButton:active,
+#btnCreateCategory:active {
+    transform: translateY(0);
+}
+
+/* Aufgabenfilter */
+.task-filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    max-width: 850px;
+    margin: 24px auto;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background-color: var(--white);
+    box-shadow: 0 4px 15px rgba(55, 45, 120, 0.06);
+}
+
+.task-filter label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+#taskFilter {
+    min-width: 190px;
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background-color: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#taskFilter:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.12);
+}
+
+/* Aufgabenliste */
+#taskList,
+#categoryList {
+    margin-top: 24px;
+    padding-left: 0;
+    list-style: none;
+}
+
+#taskList li,
+#categoryList li {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background-color: #f9f8ff;
+    overflow-wrap: anywhere;
+}
+
+/* Auswahlmenüs innerhalb einer Aufgabe */
+#taskList li select {
+    max-width: 100%;
+    margin-left: auto;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--white);
+    color: var(--text);
+}
+
+/* Mobile Ansicht */
+@media (max-width: 600px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .p-3.bg-white.rounded.shadow-sm {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .task-filter {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #taskFilter,
+    #addButton,
+    #btnCreateCategory {
+        width: 100%;
+    }
+
+    #taskList li select {
+        width: 100%;
+        margin-left: 0;
+    }
+}
